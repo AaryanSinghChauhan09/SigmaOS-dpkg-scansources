@@ -1,0 +1,1 @@
+/home/aaryansinghchauhan/sigmaos-work/SigmaOS-dpkg-scansources/target/debug/dpkg-scansources: /home/aaryansinghchauhan/sigmaos-work/SigmaOS-dpkg-scansources/src/lib.rs /home/aaryansinghchauhan/sigmaos-work/SigmaOS-dpkg-scansources/src/main.rs

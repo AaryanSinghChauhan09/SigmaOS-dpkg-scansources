@@ -1,0 +1,22 @@
+[component]
+name = "SigmaOS-dpkg-scansources"
+kind = "library"
+version = "0.1.0"
+format = "rust"
+id = "dpkg-scansources"
+license = "GPL-3.0-or-later"
+description = "dpkg-scansources-compatible Sources index generator: .dsc parsing, Source->Package rename, Directory/checksum synthesis (verified vs dpkg 1.22)"
+
+[component.metadata]
+category = "packaging"
+branch = "main"
+docs = "README.md"
+
+[contract]
+provides = ["dpkg-scansources", "sigmaos-dpkg-scansources"]
+depends_on = []
+
+[maturity]
+status = "stable"
+test_evidence = "cargo test: 6 unit tests green; verified vs real dpkg-scansources; clippy -D warnings clean; fmt clean"
+next_milestone = "-A arch override file; .dsc.in template support; .changes pairing"
