@@ -54,6 +54,22 @@ impl Stanza {
             .map(|f| f.value.as_str())
             .collect()
     }
+    /// Set or replace the first field matching `name` (case-insensitive).
+    pub fn set(&mut self, name: &str, value: impl Into<String>) {
+        let value = value.into();
+        if let Some(existing) = self
+            .fields
+            .iter_mut()
+            .find(|f| f.name.eq_ignore_ascii_case(name))
+        {
+            existing.value = value;
+        } else {
+            self.fields.push(Field {
+                name: name.to_string(),
+                value,
+            });
+        }
+    }
 }
 
 /// Parse deb822 text into stanzas (continuation = one leading ws stripped).
@@ -152,9 +168,94 @@ pub struct SourceEntry {
     pub version: String,
 }
 
+/// One entry from a Debian `override` file.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct OverrideEntry {
+    pub priority: String,
+    pub section: String,
+    pub maintainer: Option<String>,
+}
+
+/// Options controlling `scan_sources_with_options`.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct ScanOptions {
+    /// If set, keep `.dsc` entries whose `Architecture:` matches `<arch>`, `any`, or `all`.
+    pub arch: Option<String>,
+    /// Package override entries keyed by source package name.
+    pub overrides: std::collections::BTreeMap<String, OverrideEntry>,
+}
+
+/// Parse a Debian override file (`package priority section [maintainer]`).
+pub fn parse_override_file(text: &str) -> std::collections::BTreeMap<String, OverrideEntry> {
+    let mut map = std::collections::BTreeMap::new();
+    for raw_line in text.lines() {
+        let line = raw_line.trim();
+        if line.is_empty() || line.starts_with('#') {
+            continue;
+        }
+        let mut parts = line.split_whitespace();
+        let Some(pkg) = parts.next() else { continue };
+        let Some(priority) = parts.next() else {
+            continue;
+        };
+        let Some(section) = parts.next() else {
+            continue;
+        };
+        let rest: Vec<&str> = parts.collect();
+        let maintainer = if rest.is_empty() {
+            None
+        } else {
+            Some(rest.join(" "))
+        };
+        map.insert(
+            pkg.to_string(),
+            OverrideEntry {
+                priority: priority.to_string(),
+                section: section.to_string(),
+                maintainer,
+            },
+        );
+    }
+    map
+}
+
+fn arch_matches(dsc_arch: &str, target: &str) -> bool {
+    dsc_arch
+        .split_whitespace()
+        .any(|tok| tok == target || tok == "any" || tok == "all" || tok == "linux-any")
+}
+
+fn apply_override(stanza: &mut Stanza, ov: &OverrideEntry) {
+    if !ov.priority.is_empty() && ov.priority != "-" {
+        stanza.set("Priority", ov.priority.clone());
+    }
+    if !ov.section.is_empty() && ov.section != "-" {
+        stanza.set("Section", ov.section.clone());
+    }
+    if let Some(maint) = &ov.maintainer {
+        if let Some((old, new)) = maint.split_once("=>") {
+            let old = old.trim();
+            let new = new.trim();
+            if stanza.get("Maintainer").is_some_and(|m| m.trim() == old) {
+                stanza.set("Maintainer", new.to_string());
+            }
+        } else {
+            stanza.set("Maintainer", maint.clone());
+        }
+    }
+}
+
 /// Scan `dir` (non-recursive) for `*.dsc` files and parse them.
 /// Missing files referenced by `Files:` produce an error.
 pub fn scan_sources(dir: &Path) -> Result<Vec<SourceEntry>, String> {
+    scan_sources_with_options(dir, &ScanOptions::default())
+}
+
+/// Scan `dir` (non-recursive) for `*.dsc` files with architecture filtering and override injection.
+pub fn scan_sources_with_options(
+    dir: &Path,
+    opts: &ScanOptions,
+) -> Result<Vec<SourceEntry>, String> {
     let mut out = Vec::new();
     for entry in fs::read_dir(dir).map_err(|e| format!("read {}: {e}", dir.display()))? {
         let entry = entry.map_err(|e| e.to_string())?;
@@ -165,10 +266,16 @@ pub fn scan_sources(dir: &Path) -> Result<Vec<SourceEntry>, String> {
         }
         let text =
             fs::read_to_string(&path).map_err(|e| format!("read {}: {e}", path.display()))?;
-        let stanza = parse_deb822(&text)
+        let mut stanza = parse_deb822(&text)
             .into_iter()
             .next()
             .ok_or_else(|| format!("{}: empty .dsc", path.display()))?;
+        if let Some(target_arch) = &opts.arch {
+            let dsc_arch = stanza.get("Architecture").unwrap_or("");
+            if !arch_matches(dsc_arch, target_arch) {
+                continue;
+            }
+        }
         let files: Vec<SourceFile> = stanza
             .get_all("Files")
             .iter()
@@ -192,6 +299,9 @@ pub fn scan_sources(dir: &Path) -> Result<Vec<SourceEntry>, String> {
             .or_else(|| stanza.get("Package"))
             .unwrap_or("")
             .to_string();
+        if let Some(ov) = opts.overrides.get(&package) {
+            apply_override(&mut stanza, ov);
+        }
         let version = stanza.get("Version").unwrap_or("").to_string();
         out.push(SourceEntry {
             dsc_path: path,
