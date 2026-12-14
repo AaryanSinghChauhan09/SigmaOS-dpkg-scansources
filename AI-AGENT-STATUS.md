@@ -10,9 +10,9 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Description:** dpkg-scansources-compatible Sources index generator: .dsc parsing, Source->Package rename, Directory/checksum synthesis (verified vs dpkg 1.22)
 - **Implementation:** Rust crate — 2 source file(s), ~643 LOC
 - **Language:** rust · **Maturity:** stable
-- **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** fix: mark tools-sigmaos.sh executable (2026-12-10)
-- **Working tree:** 2 uncommitted change(s)
+- **Tests:** `tests/` present · **CI workflows:** 2
+- **Last commit:** docs: add current working and connection status (2026-12-12)
+- **Working tree:** clean
 
 ## Connection status
 
