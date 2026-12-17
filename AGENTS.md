@@ -47,3 +47,7 @@ cargo fmt --check
   HashCore::load close check.
 - Differential-verified: 118/118 scenarios identical vs real
   dpkg-scansources 1.22.6ubuntu6.6.
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-dpkg-scansources-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
