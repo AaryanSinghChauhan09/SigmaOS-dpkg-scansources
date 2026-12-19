@@ -14,7 +14,7 @@ Use this skill whenever modifying `SigmaOS-dpkg-scansources` code, manifests, te
 - **Rust Safety Guard (`#![forbid(unsafe_code)]`):** Yes
 - **Provides:** `dpkg-scansources`, `sigmaos-dpkg-scansources`
 - **Depends On:** None declared
-- **Test Evidence:** cargo test: 7 AAA CLI tests green; differential-verified 118/118 scenarios byte-identical vs real dpkg-scansources 1.22.6ubuntu6.6 (stdout/stderr/rc) across 5 harness rounds: getopt quirks, recursive File::Find port (readdir order, LIFO dir stack, follow_skip inode dedup, symlink tops, chdir-parent warnings), deb822 parse incl PGP armor and undef fields, Dpkg::Checksums add_from_file/add_from_control/export, 3 override loaders, perl undef-warning replication; clippy -D warnings clean; fmt clean
+- **Test Evidence:** cargo test: 7 AAA CLI tests green; differential-verified 118/118 scenarios byte-identical vs real dpkg-scansources 1.22.6ubuntu6.6 (stdout/stderr/rc) across 5 harness rounds: getopt quirks, recursive File::Find port (readdir order, LIFO dir stack, follow_skip inode dedup, symlink tops, chdir-parent warnings), deb822 parse incl PGP armor and undef fields, Dpkg::Checksums add_from_file/add_from_control/export, 3 override loaders, perl undef-warning replication; clippy -D warnings clean; fmt clean; `tests/build-deb.sh` green — installs as `/usr/bin/sigmaos-dpkg-scansources` (never `/usr/bin/dpkg-scansources`, dpkg-dev collision); Depends: dpkg, perl
 - **Next Milestone:** dpkg-genchanges / dpkg-gencontrol parity ports
 
 ## 2. Source of Truth
