@@ -1,6 +1,6 @@
 ---
 name: sigmaos-dpkg-scansources-maintenance
-description: Maintain SigmaOS-dpkg-scansources (packaging): dpkg-scansources-compatible Sources index generator: .dsc parsing, Source->Package rename, Directory/checksum synthesis (verified vs dpkg 1.22)
+description: "Maintain SigmaOS-dpkg-scansources (packaging): dpkg-scansources-compatible Sources index generator: .dsc parsing, Source->Package rename, Directory/checksum synthesis (verified vs dpkg 1.22)"
 ---
 
 # SigmaOS-dpkg-scansources Maintenance & Parity Skill
