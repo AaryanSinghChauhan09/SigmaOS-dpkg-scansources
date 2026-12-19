@@ -30,6 +30,8 @@ dpkg-deb -x "$DEB" "$WORK/root"
     || { echo "FAIL: package ships /usr/bin/dpkg-scansources (collides with dpkg-dev)" >&2; exit 1; }
 [ -f "$WORK/root/usr/share/doc/sigmaos-dpkg-scansources/copyright" ] \
     || { echo "FAIL: copyright missing" >&2; exit 1; }
+[ -f "$WORK/root/usr/share/doc/sigmaos-dpkg-scansources/changelog.Debian.gz" ] \
+    || { echo "FAIL: changelog.Debian.gz missing" >&2; exit 1; }
 
 "$WORK/root/usr/bin/sigmaos-dpkg-scansources" --help >/dev/null \
     || { echo "FAIL: packaged binary --help failed" >&2; exit 1; }
