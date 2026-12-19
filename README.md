@@ -26,6 +26,17 @@ dpkg-scansources source-dir > Sources
 `parse_deb822`, `parse_file_rows`, `scan_sources`, `render_entry`,
 `render_sources`, `SourceEntry`, `Stanza`.
 
+## Packaging
+
+`scripts/build-deb.sh` builds the binary with cargo and packs it as
+`sigmaos-dpkg-scansources_<ver>_<arch>.deb` via `dpkg-deb` for the
+SigmaOS Debian overlay (`SigmaOS-pkgs-deb`, suite `trixie-sigmaos`).
+The binary installs as `/usr/bin/sigmaos-dpkg-scansources` —
+deliberately **not** `/usr/bin/dpkg-scansources` — so it cannot
+collide with `dpkg-dev`. Depends: `dpkg`, `perl`. `tests/build-deb.sh`
+verifies the package. Flags: `--debug`, `--output=DIR`,
+`--version=VER` (default `0.1.0-1` from `Cargo.toml`).
+
 ## See Also
 
 - SigmaOS-dpkg-scanpackages — binary Packages index sibling
