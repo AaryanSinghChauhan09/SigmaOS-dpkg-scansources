@@ -25,12 +25,12 @@ Use this skill whenever modifying `SigmaOS-dpkg-scansources` code, tests, manife
 
 ## 2. Current Status
 
-- **Working State:** Not recorded
-- **Maturity:** Not recorded
-- **Test Evidence:** Not recorded
-- **Next Milestone:** Not recorded
-- **CI Workflows:** Not recorded
-- **Git State:** Not recorded
+- **Working State:** Faithful port of dpkg-scansources 1.22.6ubuntu6.6 perl script + Dpkg::Control/Checksums/File::Find
+- **Maturity:** Production-ready for supported option surface
+- **Test Evidence:** 7 cargo tests + 118/118 differential scenarios identical vs real dpkg-scansources 1.22.6ubuntu6.6
+- **Next Milestone:** Track upstream dpkg changes; extend coverage if new options land
+- **CI Workflows:** .github/workflows/ci.yml
+- **Git State:** `main` @ c80dd47 clean, pushed
 
 ## 3. Rules & Guidelines
 
