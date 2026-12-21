@@ -11,8 +11,8 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust — 3 source file(s), ~2383 LOC + 3 shell script(s), ~137 LOC
 - **Language:** rust · **Maturity:** stable
 - **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** docs(skill): fill maintenance status fields with verified parity state (2026-12-21)
-- **Working tree:** clean
+- **Last commit:** docs(wiki): record differential-verification status on Home page (2026-12-21)
+- **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
 
@@ -22,6 +22,15 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Interconnect:** `tools-sigmaos.sh` present
 - **Provides:** dpkg-scansources, sigmaos-dpkg-scansources
 - **Depends on:** —
+
+## What's next
+
+- **Declared maturity:** `stable`
+- **Next milestone:** dpkg-genchanges / dpkg-gencontrol parity ports
+- **Test evidence:** cargo test: 7 AAA CLI tests green; differential-verified 118/118 scenarios byte-identical vs real dpkg-scansources 1.22.6ubuntu6.6 (stdout/stderr/rc) across 5 harness rounds: getopt quirks, recursive File::Find port (readdir order, LIFO dir stack, follow_skip inode dedup, symlink tops, chdir-parent warnings), deb822 parse incl PGP armor and undef fields, Dpkg::Checksums add_from_file/add_from_control/export, 3 override loaders, perl undef-warning replication; clippy -D warnings clean; fmt clean; tests/build-deb.sh: dpkg-deb pack + --help
+- Declared next milestone: dpkg-genchanges / dpkg-gencontrol parity ports
+- Regression-watch: keep parity audits green, respond to fleet issues, and document behavior changes in `wiki/`.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
 
 ## AI agent rules for future development
 
