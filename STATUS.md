@@ -15,7 +15,7 @@
 
 ## Contract
 
-- Provides:  dpkg-scansources  sigmaos-dpkg-scansources
+- Provides:  `dpkg-scansources`, `sigmaos-dpkg-scansources`
 - Depends on:  
 - Interconnect hook: `tools-sigmaos.sh`
 
