@@ -6,7 +6,7 @@ dpkg-scansources-compatible Sources index generator: .dsc parsing, Source->Packa
 
 SigmaOS-dpkg-scansources is a SigmaOS component. **Kind:** library · **Category:** packaging
 
-**Provides:** `dpkg-scansources` `sigmaos-dpkg-scansources`
+**Provides:** `dpkg-scansources`, `sigmaos-dpkg-scansources`
 
 **Depends on:** (none)
 
