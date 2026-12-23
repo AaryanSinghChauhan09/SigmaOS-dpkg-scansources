@@ -9,10 +9,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Component:** SigmaOS-dpkg-scansources
 - **Description:** dpkg-scansources-compatible Sources index generator: .dsc parsing, Source->Package rename, Directory/checksum synthesis (verified vs dpkg 1.22)
 - **Implementation:** Rust — 3 source file(s), ~2383 LOC + 3 shell script(s), ~137 LOC
-- **Language:** rust · **Maturity:** stable
+- **Language:** rust · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 2
 - **Last commit:** chore: sync Cargo.toml description from component manifest (2026-12-22)
-- **Working tree:** clean
+- **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
 
@@ -25,7 +25,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 ## What's next
 
-- **Declared maturity:** `stable`
+- **Declared maturity:** `Stable`
 - **Next milestone:** dpkg-genchanges / dpkg-gencontrol parity ports
 - **Test evidence:** cargo test: 7 AAA CLI tests green; differential-verified 118/118 scenarios byte-identical vs real dpkg-scansources 1.22.6ubuntu6.6 (stdout/stderr/rc) across 5 harness rounds: getopt quirks, recursive File::Find port (readdir order, LIFO dir stack, follow_skip inode dedup, symlink tops, chdir-parent warnings), deb822 parse incl PGP armor and undef fields, Dpkg::Checksums add_from_file/add_from_control/export, 3 override loaders, perl undef-warning replication; clippy -D warnings clean; fmt clean; tests/build-deb.sh: dpkg-deb pack + --help
 - Declared next milestone: dpkg-genchanges / dpkg-gencontrol parity ports
