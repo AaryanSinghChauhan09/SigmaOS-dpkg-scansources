@@ -1,6 +1,7 @@
 ## SigmaOS-dpkg-scansources
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-dpkg-scansources — Development Plan
 - [dpkg-scansources_Wiki](dpkg-scansources_Wiki.md) — SigmaOS-dpkg-scansources Component Wiki
 
 ## Fleet
