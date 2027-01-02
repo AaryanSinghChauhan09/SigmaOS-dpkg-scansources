@@ -1,6 +1,6 @@
 ## SigmaOS-dpkg-scansources
 
-- [Home](Home.md) — SigmaOS-dpkg-scansources Wiki
+- [Home](Home.md)
 - [dpkg-scansources_Wiki](dpkg-scansources_Wiki.md) — SigmaOS-dpkg-scansources Component Wiki
 
 ## Fleet
